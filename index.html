@@ -1,0 +1,939 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Home Made of Us — Full Interactive Home</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#7F4327',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9C5A3C',
+        'light-on-primary-container': '#FFE8E0',
+        'light-secondary': '#8F4955',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEA6B2',
+        'light-on-secondary-container': '#7A3844',
+        'light-tertiary': '#754920',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#916135',
+        'light-on-tertiary-container': '#FFEADB',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F5',
+        'light-on-background': '#261810',
+        'light-surface': '#FFF8F5',
+        'light-surface-dim': '#F0D5C7',
+        'light-surface-bright': '#FFF8F5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EA',
+        'light-surface-container': '#FFEADF',
+        'light-surface-container-high': '#FEE3D4',
+        'light-surface-container-highest': '#F9DDCF',
+        'light-on-surface': '#261810',
+        'light-surface-variant': '#F5DED5',
+        'light-on-surface-variant': '#53433D',
+        'light-outline': '#86736C',
+        'light-outline-variant': '#D8C2B9',
+        'light-inverse-surface': '#3D2D23',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB596',
+        'dark-primary': '#FFB596',
+        'dark-on-primary': '#542108',
+        'dark-primary-container': '#9C5A3C',
+        'dark-on-primary-container': '#FFE8E0',
+        'dark-secondary': '#FFB2BC',
+        'dark-on-secondary': '#561C28',
+        'dark-secondary-container': '#72323E',
+        'dark-on-secondary-container': '#F39DAA',
+        'dark-tertiary': '#F7BA87',
+        'dark-on-tertiary': '#4C2701',
+        'dark-tertiary-container': '#916135',
+        'dark-on-tertiary-container': '#FFEADB',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1D1008',
+        'dark-on-background': '#F9DDCF',
+        'dark-surface': '#1D1008',
+        'dark-surface-dim': '#1D1008',
+        'dark-surface-bright': '#47362C',
+        'dark-surface-container-lowest': '#180B05',
+        'dark-surface-container-low': '#261810',
+        'dark-surface-container': '#2B1C14',
+        'dark-surface-container-high': '#36271D',
+        'dark-surface-container-highest': '#423128',
+        'dark-on-surface': '#F9DDCF',
+        'dark-surface-variant': '#53433D',
+        'dark-on-surface-variant': '#D8C2B9',
+        'dark-outline': '#A08D85',
+        'dark-outline-variant': '#53433D',
+        'dark-inverse-surface': '#F9DDCF',
+        'dark-inverse-on-surface': '#3D2D23',
+        'dark-inverse-primary': '#8D4E31',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'surface-enter': '320ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;family=Poppins:wght@400;500;600&amp;family=Source+Code+Pro:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style data-stitch-css-vh="b49ee8117067a8d1===
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(-10%) translateX(0); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(110vh) translateX(-22px); opacity: 0; }
+    }
+    @keyframes fireFlicker {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      25% { opacity: 0.85; transform: scale(1.08); }
+      60% { opacity: 0.6; transform: scale(0.97); }
+    }
+    @keyframes sparkRise {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-48px) translateX(8px) scale(0.3); opacity: 0; }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      35% { opacity: 0.75; }
+      100% { transform: translateY(-34px) scale(1.2); opacity: 0; }
+    }
+    @keyframes heartFloat {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translateY(-36px) scale(1.15); opacity: 0; }
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    @keyframes catPurr {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09) rotate(-3deg); }
+    }
+    .rain-streak { animation: rainFall linear infinite; }
+    .fire-glow { animation: fireFlicker 2.6s ease-in-out infinite; }
+    .spark-dot { animation: sparkRise 2.2s ease-out infinite; }
+    .steam-wisp { animation: steamRise 2.8s ease-out infinite; }
+    .heart-float { animation: heartFloat 2.6s ease-out infinite; }
+    .ken-burns { animation: kenBurns 8s ease-in-out alternate infinite; }
+    .cat-purring { animation: catPurr 0.6s ease-in-out 3; }
+    @media (prefers-reduced-motion: reduce) {
+      .rain-streak, .fire-glow, .spark-dot, .steam-wisp, .heart-float, .ken-burns, .cat-purring { animation: none !important; }
+    }
+  ">
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    @keyframes rainFall {
+      0% { transform: translateY(-10%) translateX(0); opacity: 0; }
+      20% { opacity: 0.45; }
+      80% { opacity: 0.45; }
+      100% { transform: translateY(1126px) translateX(-22px); opacity: 0; }
+    }
+    @keyframes fireFlicker {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      25% { opacity: 0.85; transform: scale(1.08); }
+      60% { opacity: 0.6; transform: scale(0.97); }
+    }
+    @keyframes sparkRise {
+      0% { transform: translateY(0) scale(1); opacity: 0.9; }
+      100% { transform: translateY(-48px) translateX(8px) scale(0.3); opacity: 0; }
+    }
+    @keyframes steamRise {
+      0% { transform: translateY(0) scale(0.85); opacity: 0; }
+      35% { opacity: 0.75; }
+      100% { transform: translateY(-34px) scale(1.2); opacity: 0; }
+    }
+    @keyframes heartFloat {
+      0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+      30% { opacity: 0.95; }
+      100% { transform: translateY(-36px) scale(1.15); opacity: 0; }
+    }
+    @keyframes kenBurns {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.08); }
+    }
+    @keyframes catPurr {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.09) rotate(-3deg); }
+    }
+    .rain-streak { animation: rainFall linear infinite; }
+    .fire-glow { animation: fireFlicker 2.6s ease-in-out infinite; }
+    .spark-dot { animation: sparkRise 2.2s ease-out infinite; }
+    .steam-wisp { animation: steamRise 2.8s ease-out infinite; }
+    .heart-float { animation: heartFloat 2.6s ease-out infinite; }
+    .ken-burns { animation: kenBurns 8s ease-in-out alternate infinite; }
+    .cat-purring { animation: catPurr 0.6s ease-in-out 3; }
+    @media (prefers-reduced-motion: reduce) {
+      .rain-streak, .fire-glow, .spark-dot, .steam-wisp, .heart-float, .ken-burns, .cat-purring { animation: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-dark-surface text-dark-on-surface font-body antialiased selection:bg-dark-secondary selection:text-dark-on-secondary">
+
+  <!-- SCENE 1: FRONT DOOR VIEW -->
+  <div id="front-door-view" class="relative min-h-[1024px] w-full overflow-hidden flex flex-col justify-between bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDWXEyypF_IgoIcHSEc093BR3SnPvMtKQhXPLtQlE0sGrBmyzDBITxlm86OIW8vcz98mGcWD1JS5oesZpFf_9p27GiUbq_A8Kszybftxsjo64NIwyf5ny2CT2eDLp0dpeR-vfodkSiPC8fNM4K7hBudAiSh-K0mm7tON7DVsqNYm1lqMWlCtrWN7wUE-1fufUPUTmGOf4cszGH02KX89K3OHo5OkCPxzQH2sQO2VagAT3jiE3FZPDTywqnBdoc" alt="Cozy cottage exterior at night in gentle rain with warm glowing windows and a welcoming wooden front door" class="absolute inset-0 w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-t from-dark-surface-container-lowest/90 via-dark-surface/35 to-dark-surface-container-lowest/65 pointer-events-none"></div>
+    <div class="fire-glow absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 rounded-full bg-dark-tertiary/20 blur-3xl pointer-events-none"></div>
+    <div id="rain-layer" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+
+    <div id="door-transition" class="hidden fixed inset-0 z-50 bg-dark-tertiary-container/95 flex-col items-center justify-center gap-md text-center p-xl">
+      <span class="material-symbols-outlined text-display-lg text-dark-on-tertiary-container" style="font-variation-settings: &#39;FILL&#39; 1;">door_open</span>
+      <p class="font-headline text-headline-lg text-dark-on-tertiary-container" data-design-text-token="headline-lg">Stepping inside out of the rain...</p>
+    </div>
+
+    <header class="relative z-20 flex items-center justify-between px-xl py-lg">
+      <div class="inline-flex items-center gap-sm px-md py-xs rounded-full bg-dark-surface-container/85 border border-dark-outline-variant">
+        <span class="material-symbols-outlined text-title-md text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        <span class="font-label text-label-lg text-dark-on-surface" data-design-text-token="label-lg">A Home Made of Us</span>
+      </div>
+
+      <button id="open-floorplan-front-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+        <span data-design-text-token="label-lg">House Map</span>
+      </button>
+    </header>
+
+    <div class="relative z-10 flex-1 flex items-center justify-center">
+      <button id="door-hotspot" type="button" aria-label="Open the front door and come inside" class="group relative flex flex-col items-center gap-sm p-lg rounded-xl transition-transform duration-state-change ease-state-change hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-tertiary">
+        <span class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-dark-surface-container-high/90 border-2 border-dark-tertiary text-dark-tertiary shadow-2xl transition-colors duration-state-change group-hover:bg-dark-tertiary group-hover:text-dark-on-tertiary">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">door_front</span>
+        </span>
+        <span class="px-md py-xs rounded-full bg-dark-surface-container/90 border border-dark-outline-variant font-label text-label-sm text-dark-on-surface" data-design-text-token="label-sm">
+          Tap the door
+        </span>
+      </button>
+    </div>
+
+    <main class="relative z-20 px-xl pb-2xl flex justify-center">
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="max-w-2xl w-full rounded-xl bg-dark-surface-container/90 text-dark-on-surface border border-dark-outline-variant p-xl shadow-2xl flex flex-col items-center text-center gap-md">
+        <header class="flex flex-col items-center gap-sm">
+          <span class="font-label text-label-sm text-dark-tertiary tracking-widest uppercase" data-design-text-token="label-sm">For Akram, from Roo</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-dark-on-surface text-balance" data-design-text-token="display-lg">
+            Welcome home, Acroza.
+          </h1>
+        </header>
+
+        <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          Some places are built with bricks. This one was built with the things I wish I could give you every day.
+        </p>
+
+        <footer class="pt-sm flex flex-wrap items-center justify-center gap-md">
+          <button id="come-inside-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm px-xl py-md rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg shadow-xl transition-transform duration-state-change ease-state-change hover:scale-105 active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-tertiary">
+            <span data-design-text-token="label-lg">Come inside ♡</span>
+          </button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <!-- INTERIOR HOUSE VIEW (ALL 7 ROOMS) -->
+  <div id="interior-view" class="hidden min-h-[1024px] flex-col bg-dark-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <header class="sticky top-0 z-30 bg-dark-surface-container/95 border-b border-dark-outline-variant px-xl py-md flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <button id="back-front-btn" type="button" class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-dark-surface-container-high border border-dark-outline-variant text-dark-on-surface hover:border-dark-primary transition-colors">
+          <span class="material-symbols-outlined text-title-md text-dark-tertiary" aria-hidden="true">cottage</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Front Door</span>
+        </button>
+        <div>
+          <h2 id="room-title" class="font-headline text-headline-md text-dark-on-surface" data-design-text-token="headline-md">Living Room</h2>
+          <p id="room-subtitle" class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">Where I Would Hug You After a Long Day</p>
+        </div>
+      </div>
+
+      <nav class="flex flex-wrap items-center gap-xs" aria-label="Room navigation">
+        <div id="room-pills" class="flex flex-wrap items-center gap-xs"></div>
+        <button id="open-floorplan-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-sm px-md py-sm rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-dark-primary-container hover:text-dark-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">map</span>
+          <span data-design-text-token="label-lg">Floor Plan</span>
+        </button>
+      </nav>
+    </header>
+
+    <main class="relative flex-1 flex flex-col">
+      <div class="relative w-full min-h-[680px] flex-1 overflow-hidden">
+        <img id="room-bg" src="https://lh3.googleusercontent.com/aida/ALJJyrDQGhLQ8-qMUrtAwtqBSCf2nG4E1iEScPT7j4MWc6M7eX3rbkahfRdyaZbQ1VFur4SAqj1bHNNm0oYNyn-6c5sxdVmyIDKnVTIoVqb3aQ6eDBigZRQ-p_Pof4IAku39L2j45y01m0bpzkCiF0C6z1he1rmIIB91rGw5A_DD3BMlUFHnqhNLro25wHEi0DpQRucBF_ldPUDYGE9h2JPj70qcjC8EJRu4tUCv6IvLQUcV4vkwK-S8nWMtvXlj" alt="Room illustration" class="absolute inset-0 w-full h-full object-cover object-center">
+        <div id="room-effects" class="absolute inset-0 pointer-events-none"></div>
+        <div id="room-hotspots" class="absolute inset-0"></div>
+
+        <div class="absolute bottom-lg right-lg z-20 rounded-full bg-dark-surface-container/90 border border-dark-outline-variant px-lg py-sm flex items-center gap-sm shadow-xl">
+          <span class="material-symbols-outlined text-title-md text-dark-secondary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">touch_app</span>
+          <span id="room-hint" class="font-body text-body-md text-dark-on-surface" data-design-text-token="body-md">Click any object in the room to explore</span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- SCENARIO MODAL -->
+  <dialog id="scenario-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="scenario-title" class="rounded-xl bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant p-xl max-w-xl w-full shadow-2xl backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-start justify-between gap-md mb-md">
+      <div class="flex flex-col gap-xs">
+        <span id="scenario-eyebrow" class="font-label text-label-sm text-dark-secondary uppercase tracking-wider" data-design-text-token="label-sm">Room</span>
+        <h2 id="scenario-title" class="font-headline text-headline-md text-dark-primary" data-design-text-token="headline-md">Scenario</h2>
+      </div>
+      <button id="close-scenario-btn" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div id="cutscene-stage" class="relative w-full h-36 rounded-lg overflow-hidden bg-dark-surface-container-low border border-dark-outline-variant mb-md flex items-center justify-center"></div>
+    <div id="scenario-body" class="flex flex-col gap-md mb-lg"></div>
+
+    <footer class="flex flex-wrap justify-end gap-sm">
+      <button id="return-room-btn" type="button" class="px-lg py-sm rounded-full bg-dark-primary text-dark-on-primary font-label text-label-lg transition-transform duration-state-change hover:scale-105">
+        <span data-design-text-token="label-lg">Return to room</span>
+      </button>
+    </footer>
+  </dialog>
+
+  <!-- FLOOR PLAN MODAL -->
+  <dialog id="floorplan-modal" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="floorplan-title" class="rounded-xl bg-dark-surface-container text-dark-on-surface border border-dark-outline-variant p-xl max-w-lg w-full shadow-2xl backdrop:bg-dark-surface-container-lowest/80">
+    <header class="flex items-center justify-between gap-md mb-lg">
+      <div>
+        <h2 id="floorplan-title" class="font-headline text-headline-md text-dark-primary" data-design-text-token="headline-md">House Floor Plan</h2>
+        <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">All 7 rooms of our home</p>
+      </div>
+      <button id="close-floorplan-btn" type="button" aria-label="Close floor plan" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-dark-surface-container-high text-dark-on-surface hover:bg-dark-surface-bright">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <nav id="floorplan-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-sm"></nav>
+  </dialog>
+
+  <script data-stitch-original-script="245ea180e67820b7===../../images/living_room_scene.jpg|||b1fdf6aa3def22d5===../../images/memory_photo.jpg|||5106a41eace2927f===../../images/kitchen_hot_chocolate_scene.jpg|||7639c2fe523bd19b===../../images/bedroom_candlelight_scene.jpg|||70500c89a087065f===../../images/balcony_cuddle_scene.jpg|||51232a068e8206ac===../../images/garden_scene.jpg|||6d179759bb2a9514===../../images/bathroom_scene.jpg|||027a47e116dfcf93===../../images/game_room_scene_clean.jpg">
+    (function () {
+      const rainLayer = document.getElementById('rain-layer');
+      for (let i = 0; i < 36; i++) {
+        const drop = document.createElement('div');
+        drop.className = 'rain-streak absolute top-0 w-px bg-dark-on-surface/30';
+        drop.style.left = (Math.random() * 105) + '%';
+        drop.style.height = (28 + Math.random() * 34) + 'px';
+        drop.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+        drop.style.animationDelay = (Math.random() * 2) + 's';
+        rainLayer.appendChild(drop);
+      }
+
+      const rooms = {
+        living: {
+          name: 'Living Room',
+          subtitle: 'Where I Would Hug You After a Long Day',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrDQGhLQ8-qMUrtAwtqBSCf2nG4E1iEScPT7j4MWc6M7eX3rbkahfRdyaZbQ1VFur4SAqj1bHNNm0oYNyn-6c5sxdVmyIDKnVTIoVqb3aQ6eDBigZRQ-p_Pof4IAku39L2j45y01m0bpzkCiF0C6z1he1rmIIB91rGw5A_DD3BMlUFHnqhNLro25wHEi0DpQRucBF_ldPUDYGE9h2JPj70qcjC8EJRu4tUCv6IvLQUcV4vkwK-S8nWMtvXlj',
+          hint: 'Click the sofa, mugs, fireplace, cat, photo, or bookshelf',
+          hotspots: [
+            { id: 'sofa', label: 'Sofa', icon: 'weekend', left: '36%', top: '48%', color: 'secondary' },
+            { id: 'coffee', label: 'Coffee Mugs', icon: 'coffee', left: '49%', top: '72%', color: 'tertiary' },
+            { id: 'fireplace', label: 'Fireplace', icon: 'local_fire_department', left: '20%', top: '68%', color: 'tertiary' },
+            { id: 'cat', label: 'Sleeping Cat', icon: 'pets', left: '31%', top: '82%', color: 'primary' },
+            { id: 'photo', label: 'Our Photo', icon: 'photo_frame', left: '42%', top: '24%', color: 'secondary' },
+            { id: 'bookshelf', label: 'Bookshelf', icon: 'menu_book', left: '82%', top: '36%', color: 'primary' }
+          ],
+          scenarios: {
+            sofa: {
+              eyebrow: 'The Sofa',
+              title: 'Where the world gets quieter',
+              intro: "Imagine coming home after the longest day. You don't have to explain anything, you don't have to pretend you're okay. You just sit here, and I make room for you, pull the blanket over us, and hold your hand until the world feels a little quieter.",
+              choices: [
+                { label: 'Pull Roo closer.', reply: 'Roo tucks right into your side, pulls the knitted blanket up to your shoulders, and kisses your collarbone. "Okay, I am not moving for at least three hours."' },
+                { label: 'Rest your head on her shoulder.', reply: 'Her fingers immediately find your hair, tracing slow, quiet circles while the rain taps against the window.' },
+                { label: 'Tell her about your day.', reply: 'She listens to every single detail—looking at you like your voice is her favorite sound.' },
+                { label: 'Just stay quiet together.', reply: 'No words needed. Just two warm heartbeats under one blanket.' }
+              ]
+            },
+            coffee: {
+              eyebrow: 'Coffee Table',
+              title: 'Two cups. One slow evening.',
+              intro: 'Two cups. One slow evening. And absolutely no reason to rush.',
+              choices: [
+                { label: 'Make Roo her favorite coffee.', reply: 'She takes one sip, grins, and says, "How do you always make it taste better than mine?"' },
+                { label: "Make Acroza's coffee.", reply: 'Strong, warm, and made with zero shortcuts—plus a tiny heart-shaped cookie on your saucer.' },
+                { label: 'Make both coffees and sit together.', reply: 'Steam curls up between you both while your knees brush under the blanket.' }
+              ]
+            },
+            fireplace: {
+              eyebrow: 'The Fireplace',
+              title: "Tonight's plan: absolutely nothing productive.",
+              intro: 'The embers crackle softly, casting warm amber light across the room.',
+              choices: [
+                { label: 'Watch a movie.', reply: 'We argue playfully for 20 minutes over what to pick, then spend half the movie talking anyway.' },
+                { label: 'Talk about our future.', reply: 'We map out our dream kitchen and laugh at how excited we get over ordinary Tuesdays together.' },
+                { label: 'Fall asleep accidentally.', reply: 'Halfway through a sentence, your breathing slows down and Roo lets you sleep right there in the warmth.' },
+                { label: 'Make up ridiculous stories.', reply: 'By midnight we have invented an entire soap opera about the sleeping cat being an undercover detective.' }
+              ]
+            },
+            cat: {
+              eyebrow: 'Household Supervisor',
+              title: 'Purr mode activated ♡',
+              intro: 'The little tabby stretches one paw toward you and curls right back up with a loud rumble.',
+              specialNote: '"The household supervisor approves of your presence."'
+            },
+            photo: {
+              eyebrow: 'Framed Memory',
+              title: 'Every little moment',
+              intro: "If I could save every little moment that makes me smile because of you, I'd need an entire wall.",
+              image: 'https://lh3.googleusercontent.com/aida/ALJJyrDNFCwTaG3OPwponk1bnyoOAk1d-zYT-rCov0oVr5UP4bxVI6WKxW8PboGiRNOlnfHyPTfNa0Yr1_aziTI3XrhvfsDmo8p0fq248hDIk4jQQbvXy3JzBa3ON6Sz9gDDcaqrlCrfa6il5q6mYejBa1S4wZ_RzxOOOnW41C22g8uvJB4yNIOFulNyjaxSCApebS5fduN8kK8uTeRF9BmRLkkf-OYpLcHLfMNidSdAqo5Q8wDc_J3l',
+              caption: 'My favorite place will always be right next to you—rain or shine, Acroza. ♡'
+            },
+            bookshelf: {
+              eyebrow: 'The Bookshelf',
+              title: 'Things I want to do with you someday.',
+              intro: 'Click any little wish on our shelf to open it:',
+              activities: [
+                { title: "Travel somewhere we've never been.", desc: 'Getting lost in cute side streets and taking way too many photos.' },
+                { title: 'Cook something and probably mess it up.', desc: 'Flour on our noses and ordering backup pizza while laughing on the floor.' },
+                { title: 'Take ridiculous photographs.', desc: 'Blurry selfies and a whole album of us making terrible faces.' },
+                { title: 'Spend a whole day doing absolutely nothing.', desc: 'Pajamas until 4 PM, snacks in bed, and zero alarms.' },
+                { title: 'Decorate a home together.', desc: 'Hanging fairy lights everywhere and building a space that feels unmistakably ours.' },
+                { title: 'Make new traditions.', desc: 'Rainy-night movie marathons and midnight breakfasts.' },
+                { title: 'Grow old enough to complain about everything together.', desc: 'Still holding hands on the porch, still my favorite person.' }
+              ]
+            }
+          }
+        },
+        kitchen: {
+          name: 'Kitchen',
+          subtitle: 'Domestic Little Love',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCqloLDODAodB0a8GbTo2gdnsckmkCBfjiuKubtM_b53Iew5ZTGgLDoe5iPnAbBuUSFHJ40B2zK6NvlXE_2l5velv7A3jwUr2Q_Cr4XSXCISrMKABx5AWopz1LSyQ-sEe1uiMBEMP7903MyB4R4pWs9NUTk66P4yHcH-Ia4K-J7ntFyMtr4FWmZ4NcBWHDeUuHr8jq6JQFTyH0E71F5dvLN48x-raBNiHGDw_RqHU4VqgN803-labGPZYeiQijlQsIcnQZtEQ',
+          hint: 'Click the fridge, hot chocolate counter, sink, or table',
+          hotspots: [
+            { id: 'fridge', label: 'Refrigerator Notes', icon: 'kitchen', left: '18%', top: '42%', color: 'secondary' },
+            { id: 'cooking', label: 'Hot Chocolate & Cooking', icon: 'skillet', left: '42%', top: '52%', color: 'tertiary' },
+            { id: 'sink', label: 'The Sink', icon: 'water_drop', left: '70%', top: '46%', color: 'primary' },
+            { id: 'dining', label: 'Dining Table', icon: 'restaurant', left: '80%', top: '76%', color: 'secondary' }
+          ],
+          scenarios: {
+            fridge: {
+              eyebrow: 'The Refrigerator',
+              title: 'Little notes left for you',
+              intro: 'Covered in tiny magnets, doodles, and reminders from Roo:',
+              notes: [
+                { tag: 'Note #1', text: '"You are loved even on the days you don\'t feel lovable."' },
+                { tag: 'Note #2', text: '"Reminder: you\'re ridiculously handsome."' },
+                { tag: 'Note #3', text: '"Eat something, programmer boy."' },
+                { tag: 'Note #4', text: '"Roo\'s hugs are available without an appointment."' },
+                { tag: 'Note #5', text: '"I am proud of you."' }
+              ]
+            },
+            cooking: {
+              eyebrow: 'Cooking Together',
+              title: 'What should we make together?',
+              intro: 'Two aprons, two warm mugs, and zero Michelin stars—just us.',
+              choices: [
+                { label: 'Hot chocolate with marshmallows.', reply: 'You warm the milk and stir in melted dark chocolate while Roo piles a mountain of marshmallows on top. Pure warmth in two cups.' },
+                { label: 'Pancakes.', reply: 'The first one is shaped like a cloud, the second is a masterpiece, and Roo steals half the chocolate chips.' },
+                { label: 'Pasta.', reply: 'Garlic-scented kitchen and a kiss by the stove.' },
+                { label: 'Chocolate cake.', reply: 'Flour ends up on your cheek, so Roo boops your nose with frosting.' }
+              ]
+            },
+            sink: {
+              eyebrow: 'The Sink',
+              title: 'Whoever finishes eating first has to wash the dishes.',
+              intro: 'Who is on dish duty tonight?',
+              choices: [
+                { label: 'Acroza volunteers.', reply: 'Roo wraps her arms around your waist from behind while you rinse the mugs.' },
+                { label: 'Roo volunteers.', reply: 'She splashes tiny soap bubbles toward you until you grab a towel to dry beside her.' },
+                { label: 'We negotiate.', reply: 'You wash, she dries, and every five plates earns a forehead kiss.' },
+                { label: 'We abandon the dishes and go cuddle.', reply: 'Unanimous decision. Dishes can wait until morning.' }
+              ]
+            },
+            dining: {
+              eyebrow: 'The Dining Table',
+              title: 'Our evening table',
+              intro: 'Pick tonight’s dinner mood:',
+              choices: [
+                { label: 'Candlelight dinner.', reply: 'Two tall candles flicker between us while soft music hums.' },
+                { label: 'Takeout night.', reply: 'Mismatched chopsticks, stealing bites, and zero cleanup.' },
+                { label: 'Breakfast at midnight.', reply: 'Waffles and warm tea at 12:15 AM.' },
+                { label: 'Snacks and endless talking.', reply: 'Three hours of telling stories until our cheeks hurt from smiling.' }
+              ]
+            }
+          }
+        },
+        bedroom: {
+          name: 'Bedroom',
+          subtitle: 'The Safest Little Corner',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBUmnhwoScFMfcM_TvQDLrmW5-Ng-E6ZzkxRRw5i06oxz1_JkQz9F2vNPTy7IbMEGJMdPS1dQWX1SQc2-TpmLfj8fUWDWfC_G9bF2iNzVCze68Ucrx1AbiseiDDQwLP43N9Um8CD_splmB0x7MPykK5o9G9evXuN8MWptPWZo0t2HNSNW5ie8dxp6ke3zaNO2WZSz8U36krYE4dpVxAnwFEtU3FtPrNjQ3u3dlrZEoYYewZbP49gqxrgGCeSszNzaLAnYg',
+          hint: 'Click the bed, candles, fairy lights, lamp, or window',
+          hotspots: [
+            { id: 'bed', label: 'The Bed', icon: 'bed', left: '49%', top: '56%', color: 'secondary' },
+            { id: 'candles', label: 'Candles & Night Talk', icon: 'local_fire_department', left: '72%', top: '56%', color: 'tertiary' },
+            { id: 'lights', label: 'Fairy Lights', icon: 'auto_awesome', left: '49%', top: '24%', color: 'tertiary' },
+            { id: 'nightstand', label: 'Night Lamp', icon: 'light', left: '24%', top: '54%', color: 'tertiary' },
+            { id: 'window', label: 'Rainy Window', icon: 'rainy', left: '82%', top: '36%', color: 'primary' }
+          ],
+          scenarios: {
+            bed: {
+              eyebrow: 'The Bed',
+              title: 'Choose our little moment.',
+              intro: 'Soft cream sheets, warm candlelight flickering across the pillows, and all the time in the world.',
+              choices: [
+                { label: 'Pull Roo close in the candlelight.', reply: 'The room is warm with flickering candles and rain on the window. You pull Roo flush against you, and your lips meet in a slow, unhurried kiss as the rest of the world fades away.' },
+                { label: 'Cuddle and fall asleep.', reply: 'She tucks her cold toes between your ankles, and within minutes the whole world narrows down to warm breathing.' },
+                { label: 'Pillow talk.', reply: 'Half-whispered confessions in the dark and tracing little hearts on each other\'s palms.' },
+                { label: 'Steal the blanket (and give it back with a kiss).', reply: 'You pull her right under the duvet with you and kiss her forehead.' }
+              ]
+            },
+            candles: {
+              eyebrow: 'Candles & Night Talk',
+              title: 'Whispering after midnight',
+              intro: 'Warm vanilla candles glow softly on the nightstand.',
+              choices: [
+                { label: 'Tell Roo what you love most about her.', reply: 'She goes quiet for a second, eyes shining in the candlelight, before leaning in to kiss your cheek.' },
+                { label: 'Ask her what she is thinking about.', reply: '"Honestly? How lucky I am that you are right here next to me."' },
+                { label: 'Blow out the candles together.', reply: 'A thin curl of vanilla smoke rises into the dark, leaving just the fairy lights and your arms around each other.' }
+              ]
+            },
+            lights: { eyebrow: 'Fairy Lights', title: 'A sky inside our room', intro: 'Tiny golden bulbs twinkle along the headboard.', specialNote: '"Even on the darkest nights, I want this room to feel like stars that only shine for us."' },
+            nightstand: { eyebrow: 'Bedside Table', title: 'The little things by our bed', intro: 'A warm night lamp and a glass of water left on your side just in case.', specialNote: '"Goodnight, Roo. Love you more."' },
+            window: { eyebrow: 'Rainy Window', title: 'Safe from the storm', intro: 'Raindrops race down the glass while the curtains sway gently.', specialNote: '"No matter how loud the world gets outside, you always have a quiet corner with me, Acroza."' }
+          }
+        },
+        balcony: {
+          name: 'Balcony',
+          subtitle: 'Under the Same Stars',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrC_0wxKtSSnkKp5IOKPrOrqbGMih5VGbER1hbGEgC1v3v8xwadAn4si1xM_TuOgo0_sLUbVIaX2aei9ylVcxHscL2t1QwnUVNq6Ui_0A298GEN2GJqET5aA_7iqYwpy7ZhOpFj84mQ8M4LjIpJbPEOVlwLdZQRS6_VTdb8xfhNCyqjTX-F5fpqTPN0LiMyx-X78lbK0nqCIUq1M79vCbgQT05i06LJp45NQRwd6d0UX_PZDixowbbTyvwfpmqDc',
+          hint: 'Click the cuddle loveseat, stars, jar, or string lights',
+          hotspots: [
+            { id: 'bench', label: 'Cuddle & Hot Chocolate', icon: 'chair', left: '35%', top: '58%', color: 'secondary' },
+            { id: 'stars', label: 'Make a Wish', icon: 'nights_stay', left: '54%', top: '28%', color: 'tertiary' },
+            { id: 'jar', label: 'Reasons I Love You', icon: 'mail', left: '72%', top: '70%', color: 'secondary' },
+            { id: 'lights', label: 'String Lights', icon: 'lightbulb', left: '24%', top: '24%', color: 'tertiary' }
+          ],
+          scenarios: {
+            bench: {
+              eyebrow: 'Balcony Loveseat',
+              title: 'Cuddle & hot chocolate under the stars',
+              intro: 'Wrapped together under one warm knitted blanket with two steaming mugs of hot chocolate and marshmallows.',
+              choices: [
+                { label: 'Share a sip of hot chocolate.', reply: 'Roo holds out her mug, then laughs when you get marshmallow on your lip—and kisses it away.' },
+                { label: 'Pull her closer under the blanket.', reply: 'She tucks right into your chest with her warm mug cradled between both hands. "Best seat in the whole house."' },
+                { label: 'Warm your cold hands together.', reply: 'You wrap your fingers around hers while the rain mist glitters under the string lights.' }
+              ]
+            },
+            stars: {
+              eyebrow: 'Night Sky',
+              title: 'Make a wish together',
+              intro: 'Three bright stars peek through the rain clouds.',
+              choices: [
+                { label: 'A thousand slow mornings together.', reply: 'Warm coffee, tangled sheets, and nowhere to rush.' },
+                { label: 'Every dream you work so hard for.', reply: '"I will always be your loudest cheerleader, Acroza."' }
+              ]
+            },
+            jar: {
+              eyebrow: 'Love Letter Jar',
+              title: 'Reasons I adore you, Acroza',
+              intro: 'Tap any folded note inside:',
+              notes: [
+                { tag: 'Slip #1', text: '"The way you make me feel safe without even trying."' },
+                { tag: 'Slip #2', text: '"Your laugh—especially when you try not to laugh and lose."' },
+                { tag: 'Slip #3', text: '"How thoughtful and hardworking you are."' },
+                { tag: 'Slip #4', text: '"Because with you, even doing nothing feels like my favorite memory."' }
+              ]
+            },
+            lights: { eyebrow: 'String Lights', title: 'Little golden promises', intro: 'Warm fairy bulbs sway gently above the balcony.', specialNote: '"Every little light out here is a reminder that you are my favorite place to come home to."' }
+          }
+        },
+        garden: {
+          name: 'Little Garden',
+          subtitle: 'Things That Grow With Us',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBVNQ5ePivssOj-hZu9vOV0EGzdwWe-8kS1y4Tz-N0JlNGP0Ycb1n93ajKngW2ndTiwTDe_84JTP92ZW6RsCIZGo2KWqK8lkA3dZ6anG2eRTyprPxQyiHqnQgoAq8hxTSju6FmAILFos5J0WqssoP-yiFdmZCHz059wnRgUla-OiKmV8XamXepkQfHLC-ppZi9M_DfkLQggjJ7oLiUa6iutsGPPWdJhpKXFvnGzhpg77FEoQNI',
+          hint: 'Click the roses, swing, fountain, or pathway lanterns',
+          hotspots: [
+            { id: 'roses', label: 'Dusty Roses', icon: 'local_florist', left: '24%', top: '70%', color: 'secondary' },
+            { id: 'swing', label: 'Garden Swing', icon: 'park', left: '49%', top: '42%', color: 'tertiary' },
+            { id: 'fountain', label: 'Wishing Fountain', icon: 'water_drop', left: '76%', top: '68%', color: 'primary' },
+            { id: 'lanterns', label: 'Pathway Lanterns', icon: 'emoji_objects', left: '38%', top: '80%', color: 'tertiary' }
+          ],
+          scenarios: {
+            roses: {
+              eyebrow: 'Dusty Rose Bush',
+              title: 'Pick a flower for Roo',
+              intro: 'Soft dusty-rose petals glistening with evening dew.',
+              choices: [
+                { label: 'Tuck a rose behind her ear.', reply: 'Roo blushes immediately and leans into your hand.' },
+                { label: 'Hand her a whole bouquet.', reply: 'She hugs the flowers to her chest with the brightest smile in the garden.' }
+              ]
+            },
+            swing: {
+              eyebrow: 'Garden Swing',
+              title: 'Slow evening swing',
+              intro: 'Wrapped in warm fairy lights, swaying gently under the night sky.',
+              choices: [
+                { label: 'Push Roo gently.', reply: 'She laughs as the fairy lights blur into warm golden ribbons.' },
+                { label: 'Sit close and sway together.', reply: 'Your shoulder against hers, talking about nothing and everything.' }
+              ]
+            },
+            fountain: {
+              eyebrow: 'Wishing Fountain',
+              title: 'Toss a coin for our future',
+              intro: 'A ripple of warm lantern light dances across the water.',
+              choices: [
+                { label: 'Wish for our own little garden someday.', reply: 'Plink! Roo links her pinky with yours to seal the wish.' },
+                { label: 'Wish for endless peaceful evenings.', reply: 'Plink! "Already feels like magic whenever I am with you, Acroza."' }
+              ]
+            },
+            lanterns: { eyebrow: 'Pathway Lanterns', title: 'A warm light home', intro: 'Golden lanterns line the stepping stones.', specialNote: '"No matter how late it gets, there will always be a warm light waiting for you, Acroza. ♡"' }
+          }
+        },
+        bathroom: {
+          name: 'Bathroom',
+          subtitle: 'Warm Water & Quiet Moments',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrCbZdscHPgpoLZEv8eP7QdJyzW93QpsOMEbJ2NKpoY6Jwjz2_2QX8MBLt9quKVKQZs6mLbsWeSVxTSOAoOFAttYN1a1unsI0kRcNn_Kl2zYLcsRhlPDbCIOBu9fpdeVwTU8OsMohUn_CRsyX8H8IBKhu2pk1P8I7FxrKKvznqL9vDOPhwN9i_0AgecJ8-XW9DDiDaafUV3I--DwXD9eXHwBSM8Qer2b2X9SYZo2TwqyuU2FjNg-m0Om',
+          hint: 'Click the bath, mirror, or warm towels',
+          hotspots: [
+            { id: 'bath', label: 'Warm Bath & Candles', icon: 'bathtub', left: '42%', top: '68%', color: 'tertiary' },
+            { id: 'mirror', label: 'Steamy Mirror', icon: 'favorite', left: '76%', top: '34%', color: 'secondary' },
+            { id: 'towels', label: 'Warm Towels', icon: 'dry_cleaning', left: '22%', top: '48%', color: 'primary' }
+          ],
+          scenarios: {
+            bath: {
+              eyebrow: 'Warm Bath & Candles',
+              title: 'Wash the whole week away',
+              intro: 'Soft steam curls up from the water while vanilla candles flicker on the shelf.',
+              choices: [
+                { label: 'Light all the vanilla candles.', reply: 'The whole room turns golden and calm. Roo puts on a quiet playlist and kisses your temple.' },
+                { label: 'Add lavender bubbles.', reply: 'Roo immediately boops a bubble beard onto your chin.' },
+                { label: 'Sit on the edge and talk with Roo.', reply: 'She runs her fingers through your hair while you unwind from the day.' }
+              ]
+            },
+            mirror: { eyebrow: 'Steamy Mirror', title: 'A secret written in the steam', intro: 'Someone traced a little message with her fingertip on the warm glass:', specialNote: '"Good morning, handsome ♡ — Roo"' },
+            towels: { eyebrow: 'Warm Towels', title: 'Fresh from the dryer', intro: 'Soft, cream, and still toasty warm.', specialNote: '"Wrapped up like a cinnamon roll while Roo steals a hug before you even get dressed."' }
+          }
+        },
+        gameroom: {
+          name: 'Game Room',
+          subtitle: 'Player Two Forever',
+          image: 'https://lh3.googleusercontent.com/aida/ALJJyrBBMtqp326aNvWOLPnEvu4p2cNxav_aTbf3uMtLyS7omioQE3bXMBQ_cdZsuH5nwY_DDpDKI3nXS6E_PoL4m7tcgbxhR368YU_e_l0uBM6gObE8BuBj0cbu42VNrYeMsw6mDIwABDX4ua85x6bJzxKZaIkvXvyHZA44P2SzpHNO82AtiuPPCeo_rdOcGZHXRHg5NDsrJvsHNFreBhYWeh7aOqYTbClWttR9zRMgMDjT5OuZD3u1GcFqkWy6ilnM',
+          hint: 'Click the controllers, desk, or snack corner',
+          hotspots: [
+            { id: 'console', label: 'Player One & Two', icon: 'sports_esports', left: '36%', top: '72%', color: 'secondary' },
+            { id: 'desk', label: "Acroza's Desk", icon: 'laptop_mac', left: '78%', top: '48%', color: 'tertiary' },
+            { id: 'snacks', label: 'Snack Corner', icon: 'cookie', left: '52%', top: '80%', color: 'primary' }
+          ],
+          scenarios: {
+            console: {
+              eyebrow: 'Player One & Player Two',
+              title: 'What are we playing tonight?',
+              intro: 'Two controllers charged up and a cozy couch built for late-night rematches.',
+              choices: [
+                { label: 'Co-op adventure night.', reply: 'You patiently wait whenever Roo gets lost in the tutorial, and celebrate every boss win together.' },
+                { label: 'Friendly racing rivalry.', reply: 'Trash talk at maximum volume and a truce kiss before the next cup.' },
+                { label: 'Watch Acroza play while cheering.', reply: 'Roo curls up beside you with snacks, cheering at every clutch play.' }
+              ]
+            },
+            desk: { eyebrow: "Acroza's Desk", title: 'Where programmer boy builds magic', intro: 'A sticky note tucked beside the monitor:', specialNote: '"I don\'t always understand your code, Acroza, but I\'m always proud of how brilliant you are. ♡"' },
+            snacks: { eyebrow: 'Snack Corner', title: 'Mid-game fuel', intro: 'Popcorn and gummies within arm’s reach.', specialNote: '"Official house rule: Roo gets the first handful and the comfiest controller."' }
+          }
+        }
+      };
+
+      let currentRoomKey = 'living';
+      const frontView = document.getElementById('front-door-view');
+      const interiorView = document.getElementById('interior-view');
+      const pillsEl = document.getElementById('room-pills');
+      const fpGrid = document.getElementById('floorplan-grid');
+      const modal = document.getElementById('scenario-modal');
+      const fpModal = document.getElementById('floorplan-modal');
+
+      function renderRoom(key) {
+        currentRoomKey = key;
+        const room = rooms[key];
+        document.getElementById('room-title').textContent = room.name;
+        document.getElementById('room-subtitle').textContent = room.subtitle;
+        document.getElementById('room-bg').src = room.image;
+        document.getElementById('room-hint').textContent = room.hint;
+
+        pillsEl.innerHTML = '';
+        Object.keys(rooms).forEach((k) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = k === key;
+          btn.className = active
+            ? 'px-md py-xs rounded-full bg-dark-primary text-dark-on-primary font-label text-label-sm'
+            : 'px-md py-xs rounded-full bg-dark-surface-container-high text-dark-on-surface border border-dark-outline-variant font-label text-label-sm hover:border-dark-primary transition-colors';
+          btn.textContent = rooms[k].name;
+          btn.addEventListener('click', () => renderRoom(k));
+          pillsEl.appendChild(btn);
+        });
+
+        const hotspotsEl = document.getElementById('room-hotspots');
+        hotspotsEl.innerHTML = '';
+        room.hotspots.forEach((h) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-xs focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary';
+          btn.style.left = h.left;
+          btn.style.top = h.top;
+          btn.innerHTML = `
+            <span class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-dark-surface-container-high/95 border-2 border-dark-${h.color} text-dark-${h.color} shadow-xl transition-transform duration-state-change group-hover:scale-110">
+              <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: 'FILL' 1;" aria-hidden="true">${h.icon}</span>
+            </span>
+            <span class="px-md py-xs rounded-full bg-dark-surface-container/95 border border-dark-outline-variant font-label text-label-sm text-dark-on-surface shadow-md">${h.label}</span>
+          `;
+          btn.addEventListener('click', () => openScenario(key, h.id));
+          hotspotsEl.appendChild(btn);
+        });
+      }
+
+      function renderFloorPlan() {
+        fpGrid.innerHTML = '';
+        const frontBtn = document.createElement('button');
+        frontBtn.type = 'button';
+        frontBtn.className = 'text-left rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-md hover:border-dark-primary transition-colors flex flex-col gap-xs';
+        frontBtn.innerHTML = '<span class="font-title text-title-md text-dark-on-surface">Front Door</span><span class="font-body text-body-md text-dark-on-surface-variant">Rainy porch welcome</span>';
+        frontBtn.addEventListener('click', () => {
+          fpModal.close();
+          interiorView.classList.add('hidden');
+          interiorView.classList.remove('flex');
+          frontView.classList.remove('hidden');
+        });
+        fpGrid.appendChild(frontBtn);
+
+        Object.keys(rooms).forEach((k) => {
+          const r = rooms[k];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isHere = !interiorView.classList.contains('hidden') && k === currentRoomKey;
+          btn.className = isHere
+            ? 'text-left rounded-lg bg-dark-primary-container border border-dark-primary p-md flex flex-col gap-xs'
+            : 'text-left rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-md hover:border-dark-primary transition-colors flex flex-col gap-xs';
+          btn.innerHTML = `<span class="font-title text-title-md ${isHere ? 'text-dark-on-primary-container' : 'text-dark-on-surface'}">${r.name}</span><span class="font-body text-body-md ${isHere ? 'text-dark-on-primary-container/90' : 'text-dark-on-surface-variant'}">${r.subtitle}</span>`;
+          btn.addEventListener('click', () => {
+            fpModal.close();
+            frontView.classList.add('hidden');
+            interiorView.classList.remove('hidden');
+            interiorView.classList.add('flex');
+            renderRoom(k);
+          });
+          fpGrid.appendChild(btn);
+        });
+      }
+
+      function renderCutscene(iconName, imgPath, activeChoice) {
+        const stageEl = document.getElementById('cutscene-stage');
+        stageEl.innerHTML = '';
+        if (imgPath) {
+          const img = document.createElement('img');
+          img.src = imgPath;
+          img.alt = 'Memory preview';
+          img.className = 'ken-burns absolute inset-0 w-full h-full object-cover opacity-90';
+          stageEl.appendChild(img);
+          return;
+        }
+        const bg = document.createElement('div');
+        bg.className = 'absolute inset-0 bg-gradient-to-br from-dark-surface-container-high via-dark-surface-container to-dark-surface-container-lowest opacity-90';
+        stageEl.appendChild(bg);
+        const icon = document.createElement('span');
+        icon.className = 'relative z-10 material-symbols-outlined text-display-lg text-dark-secondary';
+        icon.style.fontVariationSettings = "'FILL' 1";
+        icon.textContent = iconName || 'favorite';
+        stageEl.appendChild(icon);
+        for (let i = 0; i < (activeChoice ? 5 : 2); i++) {
+          const h = document.createElement('span');
+          h.className = 'heart-float material-symbols-outlined text-title-lg text-dark-tertiary absolute';
+          h.style.left = (26 + i * 12) + '%';
+          h.style.bottom = '18%';
+          h.style.animationDelay = (i * 0.45) + 's';
+          h.style.fontVariationSettings = "'FILL' 1";
+          h.textContent = 'favorite';
+          stageEl.appendChild(h);
+        }
+      }
+
+      function openScenario(roomKey, hotspotId) {
+        const room = rooms[roomKey];
+        const data = room.scenarios[hotspotId];
+        const hotspot = room.hotspots.find((h) => h.id === hotspotId);
+        if (!data) return;
+
+        document.getElementById('scenario-eyebrow').textContent = data.eyebrow;
+        document.getElementById('scenario-title').textContent = data.title;
+        const bodyEl = document.getElementById('scenario-body');
+        bodyEl.innerHTML = '';
+        renderCutscene(hotspot ? hotspot.icon : 'favorite', data.image, false);
+
+        const introP = document.createElement('p');
+        introP.className = 'font-body text-body-lg text-dark-on-surface text-pretty';
+        introP.textContent = data.intro;
+        bodyEl.appendChild(introP);
+
+        if (data.specialNote) {
+          const noteBox = document.createElement('div');
+          noteBox.className = 'rounded-lg bg-dark-surface-container-high border border-dark-tertiary p-md font-headline text-headline-md text-dark-tertiary text-center';
+          noteBox.textContent = data.specialNote;
+          bodyEl.appendChild(noteBox);
+        }
+
+        if (data.caption) {
+          const cap = document.createElement('p');
+          cap.className = 'font-body text-body-md text-dark-secondary italic text-center';
+          cap.textContent = data.caption;
+          bodyEl.appendChild(cap);
+        }
+
+        if (data.notes) {
+          const preview = document.createElement('div');
+          preview.className = 'hidden rounded-lg bg-light-surface-container-low text-light-on-surface border border-light-outline-variant p-lg font-headline text-headline-md text-center shadow-lg';
+          const grid = document.createElement('div');
+          grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-sm';
+          data.notes.forEach((n) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'text-left rounded-lg bg-dark-surface-container-high border border-dark-outline-variant p-md hover:border-dark-secondary transition-colors flex flex-col gap-xs';
+            btn.innerHTML = `<span class="font-mono text-mono-sm text-dark-tertiary">${n.tag}</span><span class="font-label text-label-lg text-dark-on-surface">Tap to read note ♡</span>`;
+            btn.addEventListener('click', () => {
+              preview.textContent = n.text;
+              preview.classList.remove('hidden');
+              renderCutscene(hotspot ? hotspot.icon : 'favorite', null, true);
+            });
+            grid.appendChild(btn);
+          });
+          bodyEl.appendChild(grid);
+          bodyEl.appendChild(preview);
+        }
+
+        if (data.activities) {
+          const descBox = document.createElement('div');
+          descBox.className = 'hidden rounded-lg bg-dark-surface-container-high border border-dark-primary p-md font-body text-body-md text-dark-on-surface';
+          const list = document.createElement('div');
+          list.className = 'grid grid-cols-1 gap-xs max-h-60 overflow-y-auto pr-xs';
+          data.activities.forEach((act) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left px-md py-sm rounded-lg bg-dark-surface-container-low border border-dark-outline-variant font-label text-label-lg text-dark-on-surface hover:border-dark-primary transition-colors';
+            btn.textContent = '♡ ' + act.title;
+            btn.addEventListener('click', () => {
+              descBox.textContent = act.desc;
+              descBox.classList.remove('hidden');
+              renderCutscene('auto_stories', null, true);
+            });
+            list.appendChild(btn);
+          });
+          bodyEl.appendChild(list);
+          bodyEl.appendChild(descBox);
+        }
+
+        if (data.choices) {
+          const replyBox = document.createElement('div');
+          replyBox.className = 'hidden rounded-lg bg-dark-surface-container-high border border-dark-secondary p-md font-body text-body-md text-dark-on-surface';
+          const list = document.createElement('div');
+          list.className = 'flex flex-col gap-sm';
+          data.choices.forEach((c) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'w-full text-left px-lg py-md rounded-lg bg-dark-surface-container-high border border-dark-outline-variant font-label text-label-lg text-dark-on-surface transition-colors duration-state-change hover:bg-dark-secondary-container hover:text-dark-on-secondary-container hover:border-dark-secondary';
+            btn.textContent = c.label;
+            btn.addEventListener('click', () => {
+              replyBox.textContent = c.reply;
+              replyBox.classList.remove('hidden');
+              renderCutscene(hotspot ? hotspot.icon : 'favorite', null, true);
+            });
+            list.appendChild(btn);
+          });
+          bodyEl.appendChild(list);
+          bodyEl.appendChild(replyBox);
+        }
+
+        modal.showModal();
+      }
+
+      function enterHome() {
+        const overlay = document.getElementById('door-transition');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          overlay.classList.remove('flex');
+          frontView.classList.add('hidden');
+          interiorView.classList.remove('hidden');
+          interiorView.classList.add('flex');
+          renderRoom('living');
+        }, 700);
+      }
+
+      document.getElementById('come-inside-btn').addEventListener('click', enterHome);
+      document.getElementById('door-hotspot').addEventListener('click', enterHome);
+      document.getElementById('back-front-btn').addEventListener('click', () => {
+        interiorView.classList.add('hidden');
+        interiorView.classList.remove('flex');
+        frontView.classList.remove('hidden');
+      });
+
+      document.getElementById('open-floorplan-front-btn').addEventListener('click', () => { renderFloorPlan(); fpModal.showModal(); });
+      document.getElementById('open-floorplan-btn').addEventListener('click', () => { renderFloorPlan(); fpModal.showModal(); });
+      document.getElementById('close-floorplan-btn').addEventListener('click', () => fpModal.close());
+      document.getElementById('close-scenario-btn').addEventListener('click', () => modal.close());
+      document.getElementById('return-room-btn').addEventListener('click', () => modal.close());
+    })();
+  </script>
+
+
+</body></html>
